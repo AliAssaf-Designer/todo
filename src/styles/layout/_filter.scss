@@ -1,0 +1,62 @@
+@use '../base/variables' as *;
+.taskFilter {
+  @include display(block, space-around, center);
+  gap: $primary-padding;
+  .taskFilter-input {
+    width: 100%;
+    height: 6vh;
+    padding: calc($primary-padding / 4) calc($primary-padding / 1.5);
+    margin-bottom: $primary-padding;
+    font-size: $text-font-size;
+    @include borders(2px solid var(--primary-color), $border-radius);
+    @include colors(var(--white-color), var(--third-color-hover));
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    &:focus {
+      outline: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+  }
+  .filter-buttons {
+    @include display(flex, center, center);
+    gap: calc($primary-padding / 2);
+    &__btn {
+      padding: calc($primary-padding / 4) calc($primary-padding / 2);
+      font-size: $text-font-size;
+      @include borders(2px solid var(--third-color), $border-radius);
+      @include colors(var(--white-color), var(--primary-color));
+      cursor: pointer;
+      &:hover {
+        @include colors(var(--third-color-hover), var(--text-color));
+      }
+      &.danger {
+        @include colors(#be3b36, var(--text-color));
+        @include borders(2px solid #c43c37, $border-radius);
+        &:hover {
+          background-color: #c9302c;
+        }
+      }
+    }
+    .active {
+      @include colors(var(--primary-color), var(--text-color));
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .taskFilter {
+    @include display(flex, space-around, center);
+    gap: $primary-padding;
+    .taskFilter-input {
+      width: 70%;
+      margin-bottom: 0;
+      padding: calc($primary-padding / 4) calc($primary-padding / 2);
+    }
+    .filter-buttons {
+      width: 30%;
+      gap: calc($primary-padding / 3);
+      &__btn {
+        padding: calc($primary-padding / 4) calc($primary-padding / 2);
+      }
+    }
+  }
+}

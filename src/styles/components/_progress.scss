@@ -1,0 +1,43 @@
+@use "../theme" as *;
+@use "../base/variables" as *;
+
+.progress-wrapper {
+  margin-bottom: 1rem;
+  .progress-header {
+    @include display(flex, space-between, center);
+    @include colors(transparent, var(--dark-color));
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .progress-bar {
+    height: 10px;
+    background: var(--white-color);
+    @include borders(none, 999px);
+    box-shadow: 0 2px 6px var(--dark-color);
+    overflow: hidden;
+    &__fill {
+      @include borders(none, $border-radius);
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        var(--third-color),
+        var(--primary-color)
+      );
+      transition: width 0.3s ease;
+    }
+    &__info {
+      font-size: $text-font-size * 0.8;
+      margin-left: 0.3rem;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .progress-wrapper {
+    width: 100%;
+    margin-bottom: 0;
+    .progress-bar {
+      height: 15px;
+    }
+  }
+}

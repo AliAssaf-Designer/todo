@@ -1,0 +1,34 @@
+@use "../theme" as *;
+@use "../base/variables" as *;
+
+.tasks-pagination {
+  @include display(flex, center, center);
+  width: 100%;
+  margin: $primary-padding;
+  &__btn {
+    @include colors(var(--text-color), var(--primary-color));
+    @include borders(none, none);
+    padding: $primary-padding;
+    cursor: pointer;
+    font-size: $text-font-size;
+    &:first-child {
+      border-top-left-radius: $border-radius;
+      border-bottom-left-radius: $border-radius;
+    }
+    &:last-child {
+      border-top-right-radius: $border-radius;
+      border-bottom-right-radius: $border-radius;
+    }
+    &:hover:not(.active):not(.disabled) {
+      @include colors(var(--third-color-hover), var(--white-color));
+    }
+  }
+  .active {
+    @include colors(var(--primary-color), var(--text-color));
+  }
+  .disabled {
+    @include colors(var(--white-color), var(--third-color));
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

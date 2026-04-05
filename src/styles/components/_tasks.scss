@@ -1,0 +1,130 @@
+@use "../theme" as *;
+@use "../base/variables" as *;
+
+.tasks {
+  padding: calc($primary-padding / 4);
+  .tasks-statistics {
+    @include display(block, flex-start, center);
+  }
+  .tasks-empty-state {
+    text-align: center;
+    margin-top: $primary-padding;
+    font-size: 1.1rem;
+    color: var(--third-color-hover);
+  }
+  .tasks-list {
+    @include display(flex, space-around, center);
+    flex-direction: column;
+    gap: $primary-padding;
+    &__item {
+      width: 100%;
+      padding: calc($primary-padding / 2) calc($primary-padding - 4px);
+      font-size: $text-font-size;
+      @include display(flex, space-between, center);
+      gap: 10px;
+      @include colors(var(--white-color), var(--primary-color));
+      @include borders(2px solid var(--primary-color), $border-radius);
+      box-shadow: 0 4px 5px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+    }
+    &__text {
+      width: 60%;
+    }
+    &__item--completed {
+      @include colors(var(--primary-color), var(--text-color));
+      text-decoration: line-through;
+    }
+    &__actions {
+      @include display(flex, space-around, center);
+      gap: $primary-padding;
+    }
+    &__done-button {
+      padding: calc($primary-padding / 4);
+      font-size: $text-font-size;
+      @include borders(none, calc($border-radius / 2));
+      @include colors(var(--primary-color), var(--text-color));
+      cursor: pointer;
+      &:hover {
+        background-color: var(--third-color-hover);
+      }
+    }
+    &__checkbox {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      input {
+        display: none;
+      }
+      .checkmark {
+        margin-top: calc($primary-padding / 2);
+        width: 36px;
+        height: 36px;
+        @include borders(none, $border-radius);
+        display: inline-block;
+        position: relative;
+      }
+      input:checked + .checkmark {
+        @include colors(var(--text-color), var(--primary-color));
+      }
+      input:checked + .checkmark::after {
+        content: "✔";
+        position: absolute;
+        top: -4px;
+        left: 8px;
+        font-size: $text-font-size * 1.5;
+      }
+      input:focus + .checkmark {
+        outline: 2px solid var(--third-color);
+      }
+    }
+    &__delete {
+      transform: scale(0.95);
+      padding: $primary-padding;
+      font-size: $icon-font-size;
+      @include borders(none, $border-radius);
+      @include colors(#d9534f, var(--white-color));
+      cursor: pointer;
+      &:hover {
+        background-color: #c9302c;
+      }
+    }
+    &__edit-input {
+      width: 100%;
+      height: 6vh;
+      padding: calc($primary-padding / 4);
+      font-size: $text-font-size;
+      @include borders(none, $border-radius);
+      &:focus {
+        outline: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .tasks {
+    .tasks-statistics {
+      @include display(grid, space-around, center);
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+    .tasks-list {
+      &__text {
+        width: 100%;
+      }
+    }
+  }
+}
+
+@media (hover: hover) {
+  .tasks {
+    .tasks-list {
+      &__item {
+        &:hover {
+          transform: translateY(-5px);
+        }
+      }
+    }
+  }
+}

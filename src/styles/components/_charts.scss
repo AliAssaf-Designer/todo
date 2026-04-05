@@ -1,0 +1,7 @@
+@use "../base/variables" as *;
+
+.tasks-charts {
+  @include display(flex, center, center);
+  flex-direction: column;
+  margin: $primary-padding 0;
+}

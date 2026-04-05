@@ -1,0 +1,73 @@
+@use "base/variables" as *;
+@use "theme";
+@use "base/reset";
+@use "components/charts";
+@use "components/pagination";
+@use "components/progress";
+@use "components/tasks";
+@use "layout/filter";
+@use "layout/navbar";
+
+/* cairo-regular */
+@font-face {
+  font-display: swap;
+  font-family: 'Cairo';
+  font-weight: 400;
+  src: url('./fonts/cairo-400.woff2') format('woff2');
+}
+/* cairo-700 */
+@font-face {
+  font-display: swap;
+  font-family: 'Cairo';
+  font-weight: 700;
+  src: url('./fonts/cairo-700.woff2') format('woff2');
+}
+
+// STYLES
+.app-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+.displayMode {
+  @include display(flex, center, center);
+  gap: 20px;
+  margin-top: calc($primary-padding / 2);
+  opacity: 0.85;
+  .displayMode-btn {
+    @include colors(transparent, var(--dark-color));
+    @include borders(2px solid var(--primary-color), 999px);
+    padding: calc($primary-padding / 2) $primary-padding;
+    cursor: pointer;
+  }
+  .active {
+    @include colors(var(--primary-color), var(--text-color));
+    opacity: 1;
+  }
+}
+.loader {
+  text-align: center;
+  padding: 40px;
+  font-size: 24px;
+}
+.tasks-count {
+  &__title {
+    color: var(--primary-color);
+    font-size: $text-font-size * 2;
+  }
+  &__counters {
+    @include display(flex, space-around, center);
+    @include colors(transparent, var(--dark-color));
+    gap: $primary-padding;
+    margin: calc($primary-padding / 2) 0 calc($primary-padding) 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    max-width: 1300px;
+  }
+  .displayMode {
+    margin: $primary-padding;
+  }
+}

@@ -1,0 +1,5 @@
+function Loader() {
+  return <section className="loader">Loading...</section>;
+}
+
+export default Loader;

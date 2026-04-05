@@ -1,0 +1,19 @@
+:root {
+  --primary-color: #006699;
+  --secondary-color: #ffcc00;
+  --third-color: #6699cc;
+  --third-color-hover: #4f87b8;
+  --dark-color: #000000;
+  --white-color: #ffffff;
+  --text-color: #f7f2f2;
+}
+
+[data-theme="dark"] {
+  --primary-color: #040404;
+  --secondary-color: #f1f1f1;
+  --third-color: #dadada;
+  --third-color-hover: #05131f;
+  --dark-color: #ffffff;
+  --white-color: #777777;
+  --text-color: #eaeaea;
+}

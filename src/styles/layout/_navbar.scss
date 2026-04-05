@@ -1,0 +1,46 @@
+@use '../base/variables' as *;
+.navbar {
+  background-color: var(--primary-color);
+  padding: $primary-padding;
+  .navbar-form {
+    @include display(grid, space-around, center);
+    grid-template-columns: 60% 15% 15%;
+    gap: $primary-padding;
+    &__input {
+      height: 6vh;
+      padding: calc($primary-padding / 2);
+      font-size: $text-font-size;
+      @include borders(none, $border-radius);
+      &:focus {
+        outline: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+      }
+    }
+    &__button {
+      padding: calc($primary-padding / 3);
+      font-size: $icon-font-size;
+      @include borders(none, $border-radius);
+      @include colors(var(--third-color), var(--white-color));
+      cursor: pointer;
+      &:hover {
+        background-color: var(--third-color-hover);
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .navbar {
+    padding: calc($primary-padding / 2);
+    .navbar-form {
+      grid-template-columns: 80% 5% 5%;
+      gap: calc($primary-padding / 2);
+      &__input {
+        padding: $primary-padding;
+      }
+      &__button {
+        padding: calc($primary-padding / 5);
+      }
+    }
+  }
+}
