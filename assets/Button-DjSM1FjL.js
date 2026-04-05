@@ -1,0 +1,1 @@
+import{j as e}from"./index-BkZBPDeJ.js";function x({type:t,id:o,className:r,onClick:n,disabled:a,children:s,ariaLabel:u}){return e.jsx("button",{type:t,className:r,onClick:n,disabled:a,"aria-label":u,children:s},o)}export{x as B};

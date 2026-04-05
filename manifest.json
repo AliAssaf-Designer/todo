@@ -1,0 +1,34 @@
+{
+  "name": "To-Do List App",
+  "short_name": "To-Do",
+  "description": "Simple and fast To-Do List built with React, Vite and Redux",
+  "scope": "/todo/",
+  "start_url": "/todo/index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#006699",
+  "theme_color": "#006699",
+  "icons": [
+    {
+      "src": "/todo/img/icon_96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/todo/img/icon128 x 128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/todo/img/maskable_icon_x192.png",
+      "sizes": "196x196",
+      "type": "image/png"
+    },
+    {
+      "src": "/todo/img/maskable_icon_x192.png",
+      "sizes": "196x196",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
